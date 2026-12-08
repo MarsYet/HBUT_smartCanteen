@@ -1,0 +1,24 @@
+# Problem 2 (scheme vision_only, contract section 8): vision only, no prior map, no LiDAR input.
+#
+#   docker compose -f compose.yaml -f compose.vision-only.yaml up -d --no-build
+#
+# Overlay on compose.yaml. The backend (unity-bridge, motion, gateway, dashboard) is unchanged: the motion container
+# still publishes LiDAR, the problem only forbids subscribing to it. The student service gets the camera
+# calibration only (./sensors holds camera_mount.json and nothing else): no ./prior mount, and /prior is an empty
+# tmpfs so the copy baked into the image is hidden too.
+# The volume list is replaced (!override, Docker Compose 2.24.4 or later), not merged with compose.yaml.
+services:
+  student:
+    volumes: !override
+      - ./src/restaurant_delivery_student:/overlay:ro
+      - type: bind
+        source: ${STUDENT_CAMERA_MOUNT_SOURCE:-./sensors/camera_mount.json}
+        target: /sensors/camera_mount.json
+        read_only: true
+        bind: {create_host_path: false}
+    tmpfs:
+      - /prior:size=64k,mode=0555
+    command: ["python3", "-B", "-m", "restaurant_delivery_student.delivery_node",
+              "--ros-args", "-r", "__node:=restaurant_delivery_student",
+              "--params-file", "/overlay/config/delivery.yaml",
+              "-p", "scheme:=vision_only"]

@@ -1,0 +1,110 @@
+# Student ROS2 stack for the delivery assignment (one backend for both problems, contract section 8).
+#
+#   docker compose build unity-bridge
+#   docker compose build motion
+#   docker compose up -d                                             # problem 1 (scheme prior_lidar)
+#   docker compose -f compose.yaml -f compose.vision-only.yaml up -d  # problem 2 (scheme vision_only)
+#
+# All services use the same ROS domain (45 by default) on the Compose network. The backend services (unity-bridge,
+# motion, gateway, dashboard) are identical in both problems; compose.vision-only.yaml only changes the student service.
+name: hbut-student-delivery
+
+x-ros-env: &ros-env
+  ROS_DOMAIN_ID: "45"
+  ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+  PYTHONUNBUFFERED: "1"
+  HOME: /tmp
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+
+services:
+  # Unity <-> ROS2 transport (Unity connects to 127.0.0.1:${STUDENT_UNITY_PORT}).
+  unity-bridge:
+    image: ${STUDENT_BRIDGE_IMAGE:-hbut-ros2-student:dev}
+    build: .
+    container_name: hbut-student-bridge
+    init: true
+    user: "65532:65532"
+    environment: *ros-env
+    ports:
+      - "127.0.0.1:${STUDENT_UNITY_PORT:-12100}:10000/tcp"
+    command: ["ros2", "run", "ros_tcp_endpoint", "default_server_endpoint",
+              "--ros-args", "-p", "ROS_IP:=0.0.0.0", "-p", "ROS_TCP_PORT:=10000"]
+
+  # Go2 MuJoCo physics + ideal ray LiDAR. The export includes the editable source under ./motion.
+  # Set STUDENT_MOTION_IMAGE if staff published a different tag. Each possession in Unity is a fresh
+  # acquire; release and possess again without restarting this service.
+  motion:
+    image: ${STUDENT_MOTION_IMAGE:-hbut-ros2-motion:student-v1}
+    build:
+      context: ${STUDENT_MOTION_SOURCE:-./motion}
+      dockerfile: ${STUDENT_MOTION_DOCKERFILE:-Dockerfile}
+    container_name: hbut-student-motion
+    init: true
+    user: "65532:65532"
+    restart: on-failure
+    shm_size: 256m
+    environment:
+      <<: *ros-env
+      GO2_EDITABLE_LAB: "1"
+      GO2_LIDAR_PROFILE: /prior/restaurant_front_lidar_v1/lidar.json
+    volumes:
+      - type: bind
+        source: ${STUDENT_LIDAR_PROFILE_SOURCE:-./prior/restaurant_front_lidar_v1/lidar.json}
+        target: /prior/restaurant_front_lidar_v1/lidar.json
+        read_only: true
+        bind: {create_host_path: false}
+    command: ["-m", "motion.possession_lidar_node"]
+
+  # Turns your velocity requests into /go2/simulation/command (session identity, limits, motion readiness).
+  gateway:
+    image: ${STUDENT_BRIDGE_IMAGE:-hbut-ros2-student:dev}
+    container_name: hbut-student-gateway
+    init: true
+    user: "65532:65532"
+    environment:
+      <<: *ros-env
+      GO2_EDITABLE_LAB: "1"
+    command: ["ros2", "run", "restaurant_sim_bridge", "sim_gateway"]
+
+  # Read-only Dashboard: http://127.0.0.1:${STUDENT_DASHBOARD_PORT}/
+  dashboard:
+    image: ${STUDENT_BRIDGE_IMAGE:-hbut-ros2-student:dev}
+    container_name: hbut-student-dashboard
+    init: true
+    user: "65532:65532"
+    environment:
+      <<: *ros-env
+      DASHBOARD_SENSOR_PROFILE: front_lidar
+      DASHBOARD_SOURCE_CONTAINER: hbut-student-dashboard
+      DASHBOARD_UNITY_TCP_HOST_PORT: "${STUDENT_UNITY_PORT:-12100}"
+    ports:
+      - "127.0.0.1:${STUDENT_DASHBOARD_PORT:-18190}:8088/tcp"
+    command: ["ros2", "run", "restaurant_sim_bridge", "sim_dashboard"]
+
+  # Your code. ./src/restaurant_delivery_student is mounted read-only; restart this service after editing:
+  #   docker compose restart student
+  # Problem 2 replaces this service's mounts and command (compose.vision-only.yaml).
+  student:
+    image: ${STUDENT_BRIDGE_IMAGE:-hbut-ros2-student:dev}
+    container_name: hbut-student-node
+    init: true
+    user: "65532:65532"
+    environment: *ros-env
+    volumes:
+      - ./src/restaurant_delivery_student:/overlay:ro
+      # Problem 1 only. The read-only bind replaces the image's baked copy.
+      - type: bind
+        source: ${STUDENT_PRIOR_SOURCE:-./prior}
+        target: /prior
+        read_only: true
+        bind: {create_host_path: false}
+      # Camera calibration (camera_mount.json), allowed in both problems.
+      - type: bind
+        source: ${STUDENT_CAMERA_MOUNT_SOURCE:-./sensors/camera_mount.json}
+        target: /sensors/camera_mount.json
+        read_only: true
+        bind: {create_host_path: false}
+    command: ["python3", "-B", "-m", "restaurant_delivery_student.delivery_node",
+              "--ros-args", "-r", "__node:=restaurant_delivery_student",
+              "--params-file", "/overlay/config/delivery.yaml"]

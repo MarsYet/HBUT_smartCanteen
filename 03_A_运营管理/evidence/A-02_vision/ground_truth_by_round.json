@@ -1,0 +1,95 @@
+[
+  {
+    "round": 0,
+    "minute": 812.911,
+    "hour": 13.549,
+    "total_events": 781,
+    "kinds": {
+      "day_started": 1,
+      "stock_arrived": 15,
+      "guest_arrived": 102,
+      "guest_seated": 81,
+      "order_placed": 81,
+      "stock_consumed": 324,
+      "order_served": 71,
+      "order_paid": 53,
+      "guest_left": 53
+    },
+    "decisions": {
+      "entered": 50,
+      "declined": 11,
+      "queued": 32,
+      "queue_full": 9
+    },
+    "arrived_window": 1,
+    "entered_cum": 50,
+    "seated_cum": 81,
+    "left_cum": 53,
+    "in_seat": 28,
+    "last_arrival_queue": 0,
+    "last_arrival_free": 5,
+    "chairs": 30
+  },
+  {
+    "round": 1,
+    "minute": 819.554,
+    "hour": 13.659,
+    "total_events": 799,
+    "kinds": {
+      "day_started": 1,
+      "stock_arrived": 15,
+      "guest_arrived": 104,
+      "guest_seated": 82,
+      "order_placed": 82,
+      "stock_consumed": 328,
+      "order_served": 76,
+      "order_paid": 56,
+      "guest_left": 55
+    },
+    "decisions": {
+      "entered": 52,
+      "declined": 11,
+      "queued": 32,
+      "queue_full": 9
+    },
+    "arrived_window": 1,
+    "entered_cum": 52,
+    "seated_cum": 82,
+    "left_cum": 54,
+    "in_seat": 28,
+    "last_arrival_queue": 0,
+    "last_arrival_free": 7,
+    "chairs": 30
+  },
+  {
+    "round": 2,
+    "minute": 827.807,
+    "hour": 13.797,
+    "total_events": 832,
+    "kinds": {
+      "day_started": 1,
+      "stock_arrived": 15,
+      "guest_arrived": 110,
+      "guest_seated": 85,
+      "order_placed": 85,
+      "stock_consumed": 340,
+      "order_served": 78,
+      "order_paid": 60,
+      "guest_left": 58
+    },
+    "decisions": {
+      "entered": 57,
+      "declined": 12,
+      "queued": 32,
+      "queue_full": 9
+    },
+    "arrived_window": 1,
+    "entered_cum": 55,
+    "seated_cum": 85,
+    "left_cum": 57,
+    "in_seat": 28,
+    "last_arrival_queue": 0,
+    "last_arrival_free": 8,
+    "chairs": 30
+  }
+]

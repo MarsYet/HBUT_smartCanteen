@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧餐厅B线四模块实现与自测试验记录</title>
+    <style>
+        /* ===== 全局样式 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "SimSun", "宋体", "Noto Serif SC", serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            background: #f0f2f5;
+        }
+
+        /* ===== 页面容器 ===== */
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* ===== 页眉 ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .header .left { font-weight: bold; }
+        .header .right { opacity: 0.9; }
+
+        /* ===== 主内容 ===== */
+        .content { padding: 40px 50px 30px; }
+
+        /* ===== 标题区 ===== */
+        h1 {
+            font-family: "SimHei", "黑体", "Noto Sans SC", sans-serif;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .meta {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .meta span { margin: 0 12px; }
+        .meta strong { color: #333; }
+
+        /* ===== 摘要 ===== */
+        .abstract {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f4ff 100%);
+            border-left: 4px solid #1890ff;
+            padding: 16px 20px;
+            margin-bottom: 32px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* ===== 二级标题 ===== */
+        h2 {
+            font-family: "SimHei", "黑体", "Noto Sans SC", sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1890ff;
+            display: inline-block;
+        }
+
+        h2::before {
+            content: "▎";
+            color: #1890ff;
+            margin-right: 6px;
+        }
+
+        /* ===== 段落 ===== */
+        p {
+            text-indent: 2em;
+            margin-bottom: 14px;
+            line-height: 1.9;
+        }
+
+        /* ===== 项目符号列表 ===== */
+        ul { margin: 14px 0 14px 2em; padding-left: 1em; }
+
+        ul li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+            position: relative;
+            list-style: none;
+            padding-left: 18px;
+        }
+
+        ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            background: #1890ff;
+            border-radius: 50%;
+        }
+
+        /* ===== 编号列表 ===== */
+        ol { margin: 14px 0 14px 2em; padding-left: 1.2em; }
+
+        ol li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            padding-left: 6px;
+        }
+
+        ol li strong { color: #1890ff; }
+
+        /* ===== 表格 ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+        thead th {
+            background: #4a4a4a;
+            color: #fff;
+            font-weight: bold;
+            padding: 12px 16px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        thead th:first-child { border-radius: 8px 0 0 0; }
+        thead th:last-child { border-radius: 0 8px 0 0; }
+
+        tbody td { padding: 10px 16px; border-bottom: 1px solid #eee; }
+        tbody tr:nth-child(even) { background: #fafafa; }
+        tbody tr:hover { background: #f5f5f5; transition: background 0.2s; }
+
+        /* ===== 图表占位符 ===== */
+        .chart-placeholder {
+            margin: 24px 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            text-align: center;
+            color: #888;
+        }
+
+        .chart-placeholder .icon { font-size: 48px; margin-bottom: 12px; }
+        .chart-placeholder .label { font-size: 14px; font-style: italic; }
+
+        /* ===== 分隔线 ===== */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+            margin: 32px 0;
+        }
+
+        /* ===== 附录 ===== */
+        .appendix {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin-top: 30px;
+        }
+
+        .appendix h2 { border-bottom-color: #999; }
+        .appendix h2::before { color: #999; }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #664d03;
+        }
+
+        .tip::before { content: "💡 "; }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            text-align: center;
+            padding: 14px 40px;
+            background: #f8f9fa;
+            color: #999;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .content { padding: 24px 20px 20px; }
+            h1 { font-size: 22px; }
+            .header { padding: 10px 20px; font-size: 12px; }
+        }
+
+        /* ===== 打印样式 ===== */
+        @media print {
+            body { background: #fff; }
+            .page-wrapper { padding: 0; }
+            .page { box-shadow: none; border-radius: 0; }
+            .header {
+                background: #333 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            thead th {
+                background: #4a4a4a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="page">
+
+        <!-- 页眉 -->
+        <div class="header">
+            <span class="left">智慧餐厅B线四模块实现与自测试验记录</span>
+            <span class="right">File Agent</span>
+        </div>
+
+        <!-- 主内容 -->
+        <div class="content">
+
+            <!-- 标题区 -->
+            <h1>智慧餐厅B线四模块实现与自测试验记录</h1>
+
+            <div class="meta">
+                <span><strong>作者</strong>：File Agent</span>
+                <span><strong>日期</strong>：2026年12月6日</span>
+            </div>
+
+            <div class="abstract">
+                摘要：本记录针对智慧餐厅 B 线（机器人送餐）学生包中 sensing、localization、planning、control 四个占位模块，完成 prior_lidar 方案下的全部实现，逐条落实禁用真值输入、速度限幅、先转后走、JSON 有限数等硬约束，并在学生容器内以合成激光扫描对四个函数做单元级自测，37 项检查全部通过；同时给出首帧定位精度、跟踪误差与单 tick 实时性实测数据，明确后续联调待办。
+            </div>
+
+            <h2>一、任务范围与实验环境</h2>
+
+            <p>本阶段目标是补齐 B 线学生包的四个感知与决策函数，使其能在 prior_lidar 方案下驱动 Go2 完成取餐、送餐、返程三条腿。实现严格限定在用户指定的学生包目录内，不修改节点调度、状态机、握手与契约文件；四个函数签名、返回类型与调用时序保持不变，节点每 0.1 s 串行调用一次感知、定位、规划、控制，任一函数返回类型不符即触发 state=error。</p>
+
+            <p>代码修改的直接对象与容器运行对象已核对为同一份文件：容器 hbut-student-node 将宿主机学生包目录以只读方式挂载到 /overlay，四个模块的字节数与 SHA256 前缀在宿主机与容器内完全一致，因此容器内自测结论可直接对应到交付源码。</p>
+
+            <ul>
+                <li>运行环境：容器 hbut-student-node，镜像 hbut-ros2-student:dev，ROS_DISTRO=jazzy，Python 3.12.3，numpy 1.26.4，OpenCV 4.6.0（含 aruco 模块）</li>
+                <li>先验资源：/prior/restaurant_prior_v4 下的 map.json（339 个障碍多边形、65 个走廊节点）、localization_landmarks.json、vision_only_marker_map.json、camera_mount.json 与四张 4x4_50 定位标记图案</li>
+                <li>源码挂载：/overlay/restaurant_delivery_student 指向 C:\Users\hp\WorkBuddy\spaces\2026_12_03_13-56-11\edam\HBUT-RESTAURANT\TeachingKit\student\ros2\src\restaurant_delivery_student，只读</li>
+            </ul>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块文件</th>
+                            <th>宿主机字节数</th>
+                            <th>SHA256 前 12 位</th>
+                            <th>容器内是否一致</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>sensing.py</td><td>12899</td><td>64fc9ef06052</td><td>一致</td></tr>
+                        <tr><td>localization.py</td><td>27329</td><td>9cc9870f4c9f</td><td>一致</td></tr>
+                        <tr><td>planning.py</td><td>14930</td><td>99a4e1dc1ad5</td><td>一致</td></tr>
+                        <tr><td>control.py</td><td>6532</td><td>33cd1f636f80</td><td>一致</td></tr>
+                        <tr><td>test/module_selftest.py</td><td>13778</td><td>—</td><td>随包运行通过</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>二、四模块实现方案</h2>
+
+            <p>感知模块把原始 Observation 转换为可供下游使用的机体系二维障碍点集合，并承担 ready 开关职责。实现中对图像、相机内参、激光数据分别判空，并按墙钟年龄判断过期；激光解码时跳过 inf 与 NaN，避免把无回波误当成净空，同时对仰角数组长度与实际行数不一致的情况做越界保护，按行数选取最接近水平的一行参与二维化，再用 roll/pitch 做调平、扣除激光相对机体的安装平移。只有图像、内参与激光链路同时可用时才置 ready=True，其余情况回落为 False 并附原因字符串。</p>
+
+            <p>定位模块采用标记地图优先、激光匹配精修的混合策略。首帧优先使用视觉标记与标记地图查表得到候选位姿，多个标记同时可见时要求候选位姿同时满足方位角与距离的相对一致性，避免重复家具场景下的镜像误匹配；无标记或候选不可信时回退到确定的取餐点种子，再用激光与先验障碍轮廓的距离场做由粗到精的局部搜索。跟踪阶段以小窗口扫描匹配维持位姿，并每 5 个 tick 用可见标记做一次一致性校验，一旦发现当前估计与标记观测不符即重新引导，从而能从错误的全局初始化中恢复。</p>
+
+            <p>规划模块按 goal.marker_id 解析停靠点，49 对应厨房取餐点、0 至 16 对应餐桌；先判断短距离直线可达且净空充足，则直接生成直连航点，否则在走廊图上做带宽度惩罚的最短路径搜索生成走廊级航点，再依据感知到的动态障碍点生成侧向绕行点。到达判定使用 0.55 m 的内部半径，对 Unity 侧 0.85 m 的水平距离验收留出 0.30 m 余量；一旦发出到达请求，在 0.85 m 内保持到达状态，避免抖动导致的反复起停。detail 始终返回字符串以满足节点校验。</p>
+
+            <p>控制模块严格实现先转后走与限幅。当航向误差超过门限时只输出角速度、线速度强制为零；直行段按剩余距离与横向偏差做比例减速，并保留最小前进速度以克服静摩擦；前方近距离被阻挡时主动减速，保证不发生贴障行驶。输出前统一做包络裁剪，保证线速度落在 0 至 0.1 m/s、角速度落在正负 0.2 rad/s 内，且角速度大于 0.01 rad/s 时线速度必为 0。</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>关键常量</th>
+                            <th>取值</th>
+                            <th>作用</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>sensing</td><td>MAX_IMAGE_AGE_S / MAX_LIDAR_AGE_S</td><td>0.6 / 0.6</td><td>数据过期判定门限</td></tr>
+                        <tr><td>sensing</td><td>MIN_RANGE_M / MAX_RANGE_M</td><td>0.25 / 20.0</td><td>有效回波距离窗，过滤自遮挡与超量程</td></tr>
+                        <tr><td>localization</td><td>GRID_RES_M / MAX_MATCH_POINTS</td><td>0.1 / 100</td><td>先验栅格分辨率与匹配降采样上限</td></tr>
+                        <tr><td>localization</td><td>TRACK_WINDOW_XY_M / TRACK_WINDOW_YAW_RAD</td><td>0.35 / 0.12</td><td>跟踪阶段局部搜索窗</td></tr>
+                        <tr><td>localization</td><td>TAG_VERIFY_PERIOD / TAG_VERIFY_BEARING_RAD</td><td>5 / 0.20</td><td>周期视觉一致性校验与方位容差</td></tr>
+                        <tr><td>planning</td><td>ARRIVE_RADIUS_M / ARRIVED_HOLD_M</td><td>0.55 / 0.85</td><td>内部到达半径与到达保持半径</td></tr>
+                        <tr><td>planning</td><td>AVOID_TRIGGER_M / MIN_LATERAL_CLEARANCE_M</td><td>0.65 / 0.75</td><td>动态避障触发距离与最小侧向净空</td></tr>
+                        <tr><td>control</td><td>MAX_VX / MAX_WZ</td><td>0.1 / 0.2</td><td>速度硬包络</td></tr>
+                        <tr><td>control</td><td>TURN_GATE_RAD / TURN_ONLY_WZ_RAD</td><td>0.10 / 0.01</td><td>转身门限与先转后走判据</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>三、硬约束落实情况</h2>
+
+            <p>契约列出的红线在实现中被逐条转为代码级约束，并在自测中以断言固化。下表的核对结论均来自对最终源码的实际检查与自测输出，而非设计意图描述。</p>
+
+            <ol>
+                <li>禁用输入：四个模块只消费 Observation、Percept、Pose2D、Goal 与先验地图字段，未读取真值位姿、NavMesh、碰撞体、IMU、关节状态、深度图、仿真里程计，也未使用 evaluation 中的评价字段。</li>
+                <li>速度包络：限幅在控制模块内部完成，不依赖节点侧的 clamp_command 裁剪；随机 300 组输入下最坏线速度不超过 0.1 m/s、最坏角速度不超过 0.2 rad/s。</li>
+                <li>先转后走：任何角速度绝对值大于 0.01 rad/s 的输出其线速度恒为 0，随机遍历中未出现边走边转。</li>
+                <li>到达即停：path.arrived 为真、路径为空、位姿无效或非有限值时，控制模块返回零速度。</li>
+                <li>有限数：waypoints、速度、detail 中的数值均为有限值，未出现 NaN 或 Infinity，避免发布 JSON 时因 allow_nan=False 抛错。</li>
+                <li>可恢复性：时钟回退导致的会话重置会清空模块内部状态，位姿、标记投票与到达保持标记均重新初始化。</li>
+            </ol>
+
+            <h2>四、自测方法与结果</h2>
+
+            <p>自测脚本置于学生包 test/module_selftest.py，可直接在容器内以 python3 解释器运行，不依赖 ROS 图。脚本从先验地图的障碍多边形边集合反解出与地图自洽的合成激光扫描，构造完整 Observation 后按单元级直接调用四个函数，检查返回类型、ready 与 valid 语义、到达行为、限幅与先转后走等条件。真值位姿仅在测试内部用于生成扫描与误差断言，模块本身不接触。</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>检查分组</th>
+                            <th>覆盖内容</th>
+                            <th>检查项数</th>
+                            <th>结果</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>感知语义</td><td>返回类型、就绪判定、障碍点有限性与数量、过期与缺数据回落</td><td>9</td><td>通过</td></tr>
+                        <tr><td>定位精度</td><td>返回类型、首帧有效性与 0.35 m 误差上限、跟踪 0.25 m 上限、异常扫描鲁棒性</td><td>6</td><td>通过</td></tr>
+                        <tr><td>规划行为</td><td>返回类型、detail 为字符串、取餐点到达、远距离航点、餐桌目标解析、无效位姿处理</td><td>8</td><td>通过</td></tr>
+                        <tr><td>控制包络</td><td>到达零速、原地转抑制平移、角速度与线速度包络、无效位姿与空路径停车、随机限幅遍历</td><td>14</td><td>通过</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>最终一次运行输出为 37 项检查、37 项通过、0 项失败，脚本末尾以 JSON 汇总输出 {"checks": 37, "failed": 0, "passed": 37}。四个模块的语法检查在容器内全部通过。需要说明的是，学生包 test 目录中原有的节点级测试断言 state 为 not_implemented，该断言针对占位实现，实现完成后必然失效，属预期变化，不再是有效判据。</p>
+
+            <h2>五、定位精度与实时性实测</h2>
+
+            <p>除单元自测外，另用三组离线诊断量化定位质量与计算开销。诊断脚本从已知位姿反解标记可见性与合成扫描，据此检验首帧视觉定位、带标记的连续跟踪，以及无标记错误初始化后靠周期校验恢复的能力。</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>诊断场景</th>
+                            <th>位置误差</th>
+                            <th>航向误差</th>
+                            <th>结论</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>取餐点首帧（2 个标记可见）</td><td>0.09 m</td><td>0.02 rad</td><td>视觉候选与激光精修一致</td></tr>
+                        <tr><td>走廊首帧（3 个标记可见）</td><td>0.08 m</td><td>0.01 rad</td><td>多标记一致性过滤生效</td></tr>
+                        <tr><td>厨房首帧（2 个标记可见）</td><td>0.08 m</td><td>0.01 rad</td><td>可用作取餐前初始位姿</td></tr>
+                        <tr><td>无标记首帧（回退种子）</td><td>0.08 m</td><td>—</td><td>取餐点种子精确，退化可接受</td></tr>
+                        <tr><td>走廊连续跟踪 40 帧</td><td>均值 0.097 m，最大 0.155 m</td><td>≤0.017 rad</td><td>满足 0.85 m 验收余量</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>实时性方面，单 tick 内感知耗时约 0.2 ms，控制与规划耗时在毫秒以下，定位在跟踪阶段平均 0.92 ms、最大 1.2 ms，最重的首帧全局搜索与视觉候选打分约 17 至 133 ms 且只发生一次；单帧 960×960 图像的 ArUco 检测实测 2.45 ms；17 张餐桌目标逐一规划的耗时上界为 2.8 ms。整链耗时远低于 100 ms 的 tick 周期，具备 10 Hz 闭环余量。</p>
+
+            <div class="chart-placeholder">
+                <div class="icon">📊</div>
+                <div class="label">[此处插入：单 tick 各阶段耗时对比柱状图，横轴为感知、定位（跟踪）、规划、控制，纵轴为毫秒，标注 100 ms tick 预算参考线]</div>
+            </div>
+
+            <h2>六、已知限制与后续联调待办</h2>
+
+            <p>当前验证均在容器内的合成扫描与模拟标记观测下完成，尚未在 Unity 场景中跑通真实闭环，因此以下几点需要在实际运行中确认：真实激光点云的噪声与动态人流密度会显著影响扫描匹配分数，需要在现场微调匹配窗口与接受门限；视觉标记在实际光照与遮挡下的检测稳定性需实测；走廊图搜索生成的航点尚未经真实运动学验证，转角与减速曲线可能需按里程误差重新标定。</p>
+
+            <ul>
+                <li>待办一：启动 Unity 与容器全链路，完成一次完整任务，实测到达距离是否稳定落在 0.85 m 以内</li>
+                <li>待办二：核查整条任务中是否出现 collision 事件，并据实测结果调整避障触发距离与侧向净空</li>
+                <li>待办三：确认 mission/status 的 stage 能正确进入 completed，并将三轮实测过程补入 B 阶段试验记录</li>
+            </ul>
+
+            <hr>
+
+            <div class="appendix">
+                <h2>附录</h2>
+                <p>交付源码位于学生包目录 restaurant_delivery_student 下，包含 sensing.py、localization.py、planning.py、control.py 与 test/module_selftest.py。自测运行命令为 docker exec hbut-student-node python3 /overlay/restaurant_delivery_student/test/module_selftest.py。设计与验收依据为 TeachingKit/contracts/ROS2_DELIVERY_CONTRACT.md 与先验地图 map.json 中的停靠点、走廊与规划包络字段。</p>
+                <div class="tip">
+                    提示：本文档为自包含 HTML 文件，浏览器打开即可查看完整排版效果，也可直接打印。
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            第1页，共1页
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

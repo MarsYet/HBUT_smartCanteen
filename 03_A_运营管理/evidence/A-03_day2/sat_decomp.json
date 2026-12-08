@@ -1,0 +1,69 @@
+{
+  "0": {
+    "n": 191,
+    "sat_mean": 3.1932,
+    "implied_mean": 3.7992,
+    "queue_pen_mean": 0.0086,
+    "food_pen_mean": 0.2937,
+    "queue_share_of_pen": 0.0286,
+    "dishes": {
+      "tomato_egg": 36,
+      "sweet_sour_ribs": 36,
+      "mapo_tofu": 36,
+      "kung_pao_chicken": 36,
+      "braised_fish": 32,
+      "braised_eggplant": 8
+    },
+    "sat_zero_or_neg": 7
+  },
+  "1": {
+    "n": 190,
+    "sat_mean": 3.0741,
+    "implied_mean": 3.3939,
+    "queue_pen_mean": 0.028,
+    "food_pen_mean": 0.3806,
+    "queue_share_of_pen": 0.0684,
+    "dishes": {
+      "mapo_tofu": 40,
+      "kung_pao_chicken": 38,
+      "sweet_sour_ribs": 40,
+      "tomato_egg": 34,
+      "braised_fish": 35
+    },
+    "sat_zero_or_neg": 7
+  },
+  "2": {
+    "n": 184,
+    "sat_mean": 1.742,
+    "implied_mean": 1.8561,
+    "queue_pen_mean": 0.0554,
+    "food_pen_mean": 0.7444,
+    "queue_share_of_pen": 0.0692,
+    "dishes": {
+      "braised_fish": 29,
+      "tomato_egg": 28,
+      "sweet_sour_ribs": 42,
+      "kung_pao_chicken": 41,
+      "mapo_tofu": 42,
+      "braised_eggplant": 2
+    },
+    "sat_zero_or_neg": 15
+  },
+  "3": {
+    "n": 192,
+    "sat_mean": 2.2849,
+    "implied_mean": 2.4229,
+    "queue_pen_mean": 0.0284,
+    "food_pen_mean": 0.6229,
+    "queue_share_of_pen": 0.0437,
+    "dishes": {
+      "tomato_egg": 38,
+      "sweet_sour_ribs": 46,
+      "kung_pao_chicken": 39,
+      "mapo_tofu": 40,
+      "braised_fish": 24,
+      "braised_eggplant": 4
+    },
+    "sat_zero_or_neg": 15
+  }
+}

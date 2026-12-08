@@ -1,0 +1,29 @@
+{
+  "chairs": 26,
+  "robots": 2,
+  "menu_available": [
+    "mapo_tofu",
+    "braised_eggplant",
+    "braised_fish",
+    "sweet_sour_ribs",
+    "tomato_egg",
+    "kung_pao_chicken"
+  ],
+  "purchase": {
+    "tofu": 12.6,
+    "minced_pork": 2.1,
+    "eggplant": 0.0,
+    "fish": 21.9,
+    "pork_ribs": 16.8,
+    "tomato": 9.8,
+    "egg": 98,
+    "chicken": 9.7,
+    "peanut": 1.95,
+    "rice": 28.15,
+    "chili_sauce": 1.6,
+    "soy_sauce": 1.0,
+    "cooking_oil": 2.6,
+    "sugar": 1.65,
+    "vinegar": 1.25
+  }
+}

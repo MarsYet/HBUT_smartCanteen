@@ -1,0 +1,18 @@
+{
+  "outside": {
+    "frame": 67064,
+    "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+    "simulation_hour": 22.0003281,
+    "size_bytes": 971624,
+    "png": "hires_outside.png",
+    "raw_preview": "live.outside.raw-preview.json"
+  },
+  "inside": {
+    "frame": 67025,
+    "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+    "simulation_hour": 22.0003281,
+    "size_bytes": 1577468,
+    "png": "hires_inside.png",
+    "raw_preview": "live.inside.raw-preview.json"
+  }
+}

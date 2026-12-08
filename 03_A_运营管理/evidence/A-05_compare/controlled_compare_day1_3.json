@@ -1,0 +1,182 @@
+{
+  "1": {
+    "v1": {
+      "chairs": 26,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "tofu": 11.85,
+        "minced_pork": 2.0,
+        "eggplant": 0.0,
+        "fish": 18.65,
+        "pork_ribs": 15.85,
+        "tomato": 11.85,
+        "egg": 118,
+        "chicken": 9.9,
+        "peanut": 2.0,
+        "rice": 25.4,
+        "chili_sauce": 1.6,
+        "soy_sauce": 0.55,
+        "cooking_oil": 1.95,
+        "sugar": 1.6,
+        "vinegar": 1.15
+      }
+    },
+    "v2": {
+      "chairs": 30,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "peanut": 1.8,
+        "tomato": 12.6,
+        "eggplant": 0.0,
+        "vinegar": 1.25,
+        "egg": 126,
+        "chili_sauce": 1.4,
+        "soy_sauce": 0.45,
+        "fish": 15.4,
+        "minced_pork": 1.7,
+        "rice": 24.45,
+        "pork_ribs": 16.8,
+        "chicken": 8.35,
+        "tofu": 10.05,
+        "cooking_oil": 1.85,
+        "sugar": 1.65
+      }
+    }
+  },
+  "2": {
+    "v1": {
+      "chairs": 26,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "tofu": 12.6,
+        "minced_pork": 2.1,
+        "eggplant": 0.0,
+        "fish": 21.9,
+        "pork_ribs": 16.8,
+        "tomato": 9.8,
+        "egg": 98,
+        "chicken": 9.7,
+        "peanut": 1.95,
+        "rice": 28.15,
+        "chili_sauce": 1.6,
+        "soy_sauce": 1.0,
+        "cooking_oil": 2.6,
+        "sugar": 1.65,
+        "vinegar": 1.25
+      }
+    },
+    "v2": {
+      "chairs": 30,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "peanut": 1.8,
+        "tomato": 10.5,
+        "eggplant": 0.0,
+        "vinegar": 1.35,
+        "egg": 105,
+        "chili_sauce": 1.5,
+        "soy_sauce": 0.95,
+        "fish": 19.45,
+        "minced_pork": 1.85,
+        "rice": 27.85,
+        "pork_ribs": 17.8,
+        "chicken": 8.45,
+        "tofu": 11.3,
+        "cooking_oil": 2.6,
+        "sugar": 1.75
+      }
+    }
+  },
+  "3": {
+    "v1": {
+      "chairs": 26,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "tofu": 13.1,
+        "minced_pork": 2.15,
+        "eggplant": 0.0,
+        "fish": 16.45,
+        "pork_ribs": 17.4,
+        "tomato": 7.65,
+        "egg": 77,
+        "chicken": 10.65,
+        "peanut": 2.1,
+        "rice": 27.55,
+        "chili_sauce": 1.7,
+        "soy_sauce": 0.85,
+        "cooking_oil": 2.2,
+        "sugar": 1.75,
+        "vinegar": 1.35
+      }
+    },
+    "v2": {
+      "chairs": 30,
+      "robots": 2,
+      "menu_available": [
+        "mapo_tofu",
+        "braised_eggplant",
+        "braised_fish",
+        "sweet_sour_ribs",
+        "tomato_egg",
+        "kung_pao_chicken"
+      ],
+      "purchase": {
+        "peanut": 2.05,
+        "tomato": 8.3,
+        "eggplant": 0.0,
+        "vinegar": 1.4,
+        "egg": 83,
+        "chili_sauce": 1.65,
+        "soy_sauce": 0.65,
+        "fish": 11.55,
+        "minced_pork": 1.95,
+        "rice": 26.9,
+        "pork_ribs": 18.45,
+        "chicken": 9.7,
+        "tofu": 11.9,
+        "cooking_oil": 1.95,
+        "sugar": 1.85
+      }
+    }
+  }
+}

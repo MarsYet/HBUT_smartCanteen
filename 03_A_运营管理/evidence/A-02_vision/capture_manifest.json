@@ -1,0 +1,252 @@
+{
+  "rounds": [
+    {
+      "round": 0,
+      "captured_at": "2026-12-06T13:52:53",
+      "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+      "status": {
+        "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+        "unity_online": true,
+        "last_heartbeat_age_s": 0.58,
+        "day": 0,
+        "minute": 812.911,
+        "clock": "13:32",
+        "is_open": true,
+        "plan_status": "adopted",
+        "chairs_applied": 30,
+        "phase": "open",
+        "mode": "auto_operations",
+        "date": "2026-09-07",
+        "weekday": "星期一",
+        "rules_overrides": {},
+        "events_dropped": 0,
+        "speed": {
+          "unity_online": true,
+          "requested": 1,
+          "effective": 1,
+          "achieved_multiplier": 1,
+          "allowed": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            16,
+            32
+          ],
+          "pending": {
+            "multiplier": 8,
+            "command_seq": 1
+          },
+          "last_command_seq": 0
+        }
+      },
+      "events_truth": {
+        "total_events_upto_minute": 781,
+        "guest_arrived_all": 102,
+        "guest_arrived_entered": 50,
+        "guest_seated": 81,
+        "guest_left": 53,
+        "in_seat_net": 28,
+        "table_use": {
+          "dense-central-0-0": 15,
+          "dense-central-0-2": 12,
+          "dense-central-1-1": 9,
+          "dense-central-1-2": 10,
+          "dense-central-1-0": 10,
+          "dense-central-2-1": 5,
+          "dense-central-0-1": 12,
+          "dense-central-2-0": 8
+        },
+        "table_use_total": 81,
+        "tables_used": 8
+      },
+      "streams": {
+        "outside": {
+          "frame": 48139,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.5481262,
+          "simulation_seconds": 1064.946207018569,
+          "png": "run2_t0_outside.png",
+          "raw_preview": "run2_t0_outside.raw-preview.json",
+          "seat_count": 0,
+          "seat_layout_revision": null
+        },
+        "inside": {
+          "frame": 48153,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.5492077,
+          "simulation_seconds": 1065.2705035153776,
+          "png": "run2_t0_inside.png",
+          "raw_preview": "run2_t0_inside.raw-preview.json",
+          "seat_count": 56,
+          "seat_layout_revision": 1
+        }
+      }
+    },
+    {
+      "round": 1,
+      "captured_at": "2026-12-06T13:52:58",
+      "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+      "status": {
+        "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+        "unity_online": true,
+        "last_heartbeat_age_s": 0.42,
+        "day": 0,
+        "minute": 819.554,
+        "clock": "13:39",
+        "is_open": true,
+        "plan_status": "adopted",
+        "chairs_applied": 30,
+        "phase": "open",
+        "mode": "auto_operations",
+        "date": "2026-09-07",
+        "weekday": "星期一",
+        "rules_overrides": {},
+        "events_dropped": 0,
+        "speed": {
+          "unity_online": true,
+          "requested": 8,
+          "effective": 8,
+          "achieved_multiplier": 8,
+          "allowed": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            16,
+            32
+          ],
+          "pending": null,
+          "last_command_seq": 1
+        }
+      },
+      "events_truth": {
+        "total_events_upto_minute": 797,
+        "guest_arrived_all": 104,
+        "guest_arrived_entered": 52,
+        "guest_seated": 82,
+        "guest_left": 54,
+        "in_seat_net": 28,
+        "table_use": {
+          "dense-central-0-0": 15,
+          "dense-central-0-2": 12,
+          "dense-central-1-1": 10,
+          "dense-central-1-2": 10,
+          "dense-central-1-0": 10,
+          "dense-central-2-1": 5,
+          "dense-central-0-1": 12,
+          "dense-central-2-0": 8
+        },
+        "table_use_total": 82,
+        "tables_used": 8
+      },
+      "streams": {
+        "outside": {
+          "frame": 48361,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.6628809,
+          "simulation_seconds": 1099.3725767321885,
+          "png": "run2_t1_outside.png",
+          "raw_preview": "run2_t1_outside.raw-preview.json",
+          "seat_count": 0,
+          "seat_layout_revision": null
+        },
+        "inside": {
+          "frame": 48356,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.6599922,
+          "simulation_seconds": 1098.5059759356081,
+          "png": "run2_t1_inside.png",
+          "raw_preview": "run2_t1_inside.raw-preview.json",
+          "seat_count": 56,
+          "seat_layout_revision": 1
+        }
+      }
+    },
+    {
+      "round": 2,
+      "captured_at": "2026-12-06T13:53:03",
+      "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+      "status": {
+        "run_id": "c532451a68734e2bb0ac75a7bce941a2",
+        "unity_online": true,
+        "last_heartbeat_age_s": 0.27,
+        "day": 0,
+        "minute": 827.807,
+        "clock": "13:47",
+        "is_open": true,
+        "plan_status": "adopted",
+        "chairs_applied": 30,
+        "phase": "open",
+        "mode": "auto_operations",
+        "date": "2026-09-07",
+        "weekday": "星期一",
+        "rules_overrides": {},
+        "events_dropped": 0,
+        "speed": {
+          "unity_online": true,
+          "requested": 8,
+          "effective": 8,
+          "achieved_multiplier": 8,
+          "allowed": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            16,
+            32
+          ],
+          "pending": null,
+          "last_command_seq": 1
+        }
+      },
+      "events_truth": {
+        "total_events_upto_minute": 829,
+        "guest_arrived_all": 108,
+        "guest_arrived_entered": 55,
+        "guest_seated": 85,
+        "guest_left": 57,
+        "in_seat_net": 28,
+        "table_use": {
+          "dense-central-0-0": 16,
+          "dense-central-0-2": 14,
+          "dense-central-1-1": 10,
+          "dense-central-1-2": 10,
+          "dense-central-1-0": 10,
+          "dense-central-2-1": 5,
+          "dense-central-0-1": 12,
+          "dense-central-2-0": 8
+        },
+        "table_use_total": 85,
+        "tables_used": 8
+      },
+      "streams": {
+        "outside": {
+          "frame": 48566,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.79517,
+          "simulation_seconds": 1139.0592959709466,
+          "png": "run2_t2_outside.png",
+          "raw_preview": "run2_t2_outside.raw-preview.json",
+          "seat_count": 0,
+          "seat_layout_revision": null
+        },
+        "inside": {
+          "frame": 48566,
+          "session_id": "c532451a68734e2bb0ac75a7bce941a2",
+          "simulation_hour": 13.79517,
+          "simulation_seconds": 1139.0592959709466,
+          "png": "run2_t2_inside.png",
+          "raw_preview": "run2_t2_inside.raw-preview.json",
+          "seat_count": 56,
+          "seat_layout_revision": 1
+        }
+      }
+    }
+  ],
+  "snapshot": "C:\\Users\\hp\\WorkBuddy\\spaces\\2026_12_03_13-56-11\\edam\\HBUT-RESTAURANT\\Validation\\ndi-analytics\\live",
+  "api": "http://127.0.0.1:18140"
+}
